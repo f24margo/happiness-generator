@@ -128,12 +128,29 @@ KEEP_SCENE = "same face, same head angle, same expression and hairstyle"
 PLAIN_SENTENCE = "Plain simple background, no scene and no props."
 
 RULES = (
-    "Draw glasses, wrinkles and facial hair only if they are visible in the photo; "
-    "if the person wears no glasses, draw no glasses. "
     "The gaze is directed straight at the viewer. "
     "Render the whole picture strictly in this style. "
     "No text, no letters, no signs, no signature inside the image."
 )
+
+CROP_PLAIN = "Head and shoulders, hands not visible."
+CROP_SCENE = "Upper-body portrait, the hands appear only if the scene needs them."
+
+
+def _face_rule(mode: str, plain: bool) -> str:
+    """Что показывать на лице и голове. Слово «glasses» здесь нарочно не используется."""
+    start = (
+        "Reproduce exactly what the photo shows on the face and head"
+        if mode == "portrait"
+        else "Keep what the photo shows on the face and head"
+    )
+    end = (
+        "add no accessories that are not in the photo."
+        if plain
+        else "add no accessories on the face or head that are not in the photo."
+    )
+    return f"{start}, including the facial hair and wrinkles; {end}"
+
 
 # ---------- Фразы-поправки (для отправки ИИ следующим сообщением) ----------
 COMMON_FIXES = [
@@ -348,10 +365,12 @@ def build_prompt(data: dict) -> str:
             body += f" Do not exaggerate: {exclude}."
         caption = caption_request(data.get("caption"), level, data.get("topic"))
 
-    parts = [head, body, _scene_sentence(data)]
+    plain = _is_plain(data)
+    parts = [head, body, _scene_sentence(data), _face_rule(mode, plain)]
     if caption:
         parts.append(caption)
     parts.append(RULES)
+    parts.append(CROP_PLAIN if plain else CROP_SCENE)
     return " ".join(parts)
 
 
