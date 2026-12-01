@@ -62,17 +62,14 @@ CARICATURE_LEVELS = {
     "soft": {
         "label": "🙂 Мягкий гротеск",
         "text": (
-            "Keep the person clearly recognizable. "
-            "Choose the 2-3 most distinctive facial features yourself and exaggerate them gently; "
-            "make the head slightly larger than the body. Kind, friendly expression."
+            "Mild caricature: slightly emphasize the most characteristic facial feature; "
+            "the person stays clearly recognizable."
         ),
     },
     "fun": {
         "label": "😄 Весёлый шарж",
         "text": (
-            "Keep the person clearly recognizable. "
-            "Choose the 2-3 most distinctive facial features yourself and exaggerate them noticeably; "
-            "use a lively, expressive face and a clearly larger head."
+            "Caricature with a big nose and a big chin, comic proportions."
         ),
     },
     "satire": {
