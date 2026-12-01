@@ -115,7 +115,7 @@ SCENES = {
     },
     "rose": {
         "label": "🌹 С розой",
-        "text": "holding a single rose with a charming wink and a playful smile, fully dressed",
+        "text": "holding a single rose near the chest with a charming playful smile and one eyebrow raised, both eyes open, fully dressed",
     },
     "dynamic": {
         "label": "⚡ Яркий фон и драйв",
