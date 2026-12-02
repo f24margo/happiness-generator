@@ -139,14 +139,14 @@ def _face_rule(mode: str, plain: bool) -> str:
     start = (
         "Reproduce exactly what the photo shows on the face and head"
         if mode == "portrait"
-        else "Keep what the photo shows on the face and head"
+        else "Keep exactly what the photo shows on the face and head"
     )
     end = (
-        "add no accessories that are not in the photo."
+        "add nothing that is not in the photo and remove nothing that is."
         if plain
-        else "add no accessories on the face or head that are not in the photo."
+        else "add nothing on the face or head that is not in the photo and remove nothing that is."
     )
-    return f"{start}, including the facial hair and wrinkles; {end}"
+    return f"{start}, including hair color and hairstyle; {end}"
 
 
 # ---------- Фразы-поправки (для отправки ИИ следующим сообщением) ----------
