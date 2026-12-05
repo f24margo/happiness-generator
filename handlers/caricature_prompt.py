@@ -76,9 +76,11 @@ CARICATURE_LEVELS = {
         "label": "🎭 Добрая сатира",
         "text": (
             "Keep the person clearly recognizable. "
-            "Choose the 2-3 most distinctive facial features yourself and exaggerate them noticeably. "
-            "Add a simple prop or detail that kindly mocks a human trait such as greed, flattery "
-            "or self-importance; aim the joke at the behavior, never at the person's body, age or looks."
+            "Wildly exaggerated caricature in the style of political cartoonists: enormous nose, "
+            "huge chin, giant forehead, comic proportions, a head much larger than the body. "
+            "Ironic good-natured face: one eyebrow raised in playful skepticism, warm good-natured eyes, "
+            "a small knowing smile. The humor comes only from the face and pose; do not add props or "
+            "objects of your own. The mood is playful and affectionate, never cruel."
         ),
     },
 }
