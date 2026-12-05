@@ -55,6 +55,10 @@ class QuotaExceeded(Exception):
 _quota_day: str | None = None
 
 
+class ContentFlagged(Exception):
+    """Фильтр безопасности Cloudflare отклонил картинку (код 3030)."""
+
+
 def _today_utc() -> str:
     now = datetime.now(timezone.utc)
     return now.strftime("%Y-%m-%d %H:") + str(now.minute // 30)
@@ -171,6 +175,8 @@ async def _generate_cf_with_reference(prompt: str, ref_png: bytes) -> bytes | No
                 err_text = await resp.text()
                 logger.warning("CF ref HTTP %s: %s", resp.status, err_text[:300])
                 _raise_if_quota(resp.status, err_text)
+                if "3030" in err_text or "flagged" in err_text.lower():
+                    raise ContentFlagged()
                 return None
             parsed = await resp.json()
             b64_image = (parsed.get("result") or {}).get("image")
@@ -442,7 +448,11 @@ async def generate_by_settings(
     image_bytes = None
     try:
         ref = await asyncio.to_thread(_prepare_cf_reference, photo_bytes)
-        image_bytes = await _generate_cf_with_reference(prompt, ref)
+        try:
+            image_bytes = await _generate_cf_with_reference(prompt, ref)
+        except ContentFlagged:
+            logger.warning("   Фильтр Cloudflare (3030), повторяю один раз")
+            image_bytes = await _generate_cf_with_reference(prompt, ref)
         if image_bytes:
             logger.info("   Картинка получена (%d байт)", len(image_bytes))
     except QuotaExceeded:
