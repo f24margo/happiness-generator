@@ -404,7 +404,12 @@ async def _make_caption(lang: str, settings: dict, photo_bytes: bytes) -> str:
         "A photo of the person is attached: you may mention one harmless visible detail "
         "(clothes, glasses, props), never their age, weight or looks.\n"
         "Never attribute the text to a real person. No hashtags and no emojis.\n"
-        'Return strictly a JSON object: {"caption": "..."}'
+        "Keep it witty and affectionate, like teasing between friends: never about age, weight, health, "
+        "physical flaws, or how old or serious the face looks.\n"
+        "Avoid cliches and generic phrases about smiles and happiness, pity, and any sad or melancholic tone. "
+        "Do not lean on office or bureaucracy jokes (reports, reprimands, inspections, duty).\n"
+        "Think of three different drafts first, then put only the best one into caption.\n"
+        'Return strictly a JSON object: {"drafts": ["...", "...", "..."], "caption": "..."}'
     )
 
     try:

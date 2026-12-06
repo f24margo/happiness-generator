@@ -13,7 +13,7 @@ CAPTION_GENRES = {
     },
     "joke": {
         "label": "😄 Шутка",
-        "text": "a short good-natured joke about the picture or the character, 2-3 sentences at most",
+        "text": "one short joke, 2 sentences at most: the first sentence points to ONE concrete visible detail of the person or the picture (clothes, glasses, a hat, hair, pose, a background object); the second sentence is a surprising punchline. It must be a real joke, not a compliment, not a moral and not advice",
     },
     "congrat": {
         "label": "🎉 Поздравление",
