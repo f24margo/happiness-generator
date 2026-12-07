@@ -63,13 +63,15 @@ CARICATURE_LEVELS = {
         "label": "🙂 Мягкий гротеск",
         "text": (
             "Mild caricature: slightly emphasize the most characteristic facial feature; "
-            "the person stays clearly recognizable."
+            "the person stays clearly recognizable. "
+            "Kind, friendly expression with a warm smile and smiling eyes."
         ),
     },
     "fun": {
         "label": "😄 Весёлый шарж",
         "text": (
-            "Caricature with a big nose and a big chin, comic proportions."
+            "Caricature with a big nose and a big chin, comic proportions. "
+            "Kind, friendly expression with a warm smile and smiling eyes."
         ),
     },
     "satire": {
